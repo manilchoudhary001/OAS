@@ -1,0 +1,28 @@
+{% extends "admin/adminlayout.html" %}
+{% block admin %}
+    <h2>View Courses</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr class="table-success text-center">
+                <th>ID</th>
+                <th>Course Name</th>
+                <th>Course Fees</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Course data will be populated here -->
+            {% for i in ab %}
+            <tr class="text-center">
+                <td>{{ i.id }}</td>
+                <td>{{ i.course_name }}</td>
+                <td>{{ i.course_fees }}</td>
+                <td>
+                    <a href="{% url 'editcourse' i.id %}" class="btn btn-primary">Edit</a>
+                    <a href="{% url 'deletecourse' i.id %}" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

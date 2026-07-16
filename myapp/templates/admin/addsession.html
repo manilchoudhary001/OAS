@@ -1,0 +1,28 @@
+{% extends "admin/adminlayout.html" %}
+{% block admin %}
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <h3>Add Sessions</h3>
+        </div>
+    </div>
+   
+    <div class="row">
+        <div class="col-sm-12">
+            <p>Add a new session to the system.</p>
+              {% for mess in messages %}
+    <div class="alert alert-success" role="alert">
+        {{ mess }}
+    </div>
+    {% endfor %}
+            <form method="POST" >
+                {% csrf_token %}
+                <input type="text" name="session_name" id="" class="form-control" placeholder="2025-2026">
+                <input type="date" name="create_at" id="" class="form-control" placeholder="Create Date">
+                <input type="submit" value="Add Session" class="btn btn-success mt-3">
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
